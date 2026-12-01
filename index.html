@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>겨울에 장갑 끼면 폰 터치 안 되는데, 코끝·소시지로는 왜 될까? — 벨로키 체험판</title>
+  <meta name="description" content="스마트폰 터치스크린은 누르는 힘이 아니라 몸에 흐르는 미세 전류(투영 정전용량 변화)를 읽습니다. 털장갑은 막히는데 코끝과 소시지는 되는 이유, 감압식과의 차이, 겨울철 터치 민감도 해결법 3가지를 직접 눌러보며 확인해 보세요." />
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --ink: #1E2430;
+      --muted: #5A6475;
+      --border: #E6DFD1;
+      --accent: #E85D4A;
+      --accent-soft: #FFF0ED;
+      --blue: #2F6FED;
+      --blue-soft: #EEF4FF;
+      --ice: #0284C7;
+      --ice-soft: #E0F2FE;
+      --green: #169C63;
+      --green-soft: #EAF9F2;
+      --amber: #D9822B;
+      --amber-soft: #FFF6E8;
+      --teal: #0F9D9A;
+      --teal-soft: #E9FBF9;
+      --shadow: 0 10px 30px rgba(30, 36, 48, 0.06);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.74;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+    }
+    .badge.veloki { background: var(--amber-soft); border-color: #F5D5A7; color: #9A5512; }
+    .badge.ice { background: var(--ice-soft); border-color: #BAE6FD; color: #0369A1; }
+    .badge.teal { background: var(--teal-soft); border-color: #AEEBE6; color: #0B6E6C; }
+
+    h1 {
+      font-size: clamp(27px, 4.4vw, 40px);
+      line-height: 1.26;
+      margin: 0 0 14px;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ice-soft);
+      color: var(--ice);
+      margin-bottom: 10px;
+    }
+    .step-tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .step-tag.blue { background: var(--blue-soft); color: var(--blue); }
+    .step-tag.amber { background: var(--amber-soft); color: #A65E15; }
+    .step-tag.green { background: var(--green-soft); color: var(--green); }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 27px);
+      line-height: 1.32;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 20px 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    .tldr {
+      background: linear-gradient(135deg, #F0F9FF 0%, #FFFDF7 100%);
+      border: 1.5px solid #BAE6FD;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 18px 0 22px;
+    }
+    .tldr-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0369A1;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .scene-figure {
+      margin: 18px 0 6px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #FAF7F0;
+    }
+    .scene-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .scene-figure figcaption {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      background: #FCFBF7;
+      border-top: 1px solid var(--border);
+    }
+
+    .veloki-say {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--amber-soft);
+      border: 1.5px solid #F3D5A5;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin: 18px 0;
+    }
+    .veloki-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .veloki-say strong {
+      display: block;
+      font-size: 13px;
+      color: #9A5512;
+      margin-bottom: 3px;
+    }
+    .veloki-say p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.62;
+    }
+
+    /* Interactive Toy Box */
+    .toy-box {
+      background: #FAF8F2;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .toy-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toy-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .pill-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .sim-panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sim-panel h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .big-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 2px 0 6px;
+    }
+    .meter-track {
+      height: 12px;
+      background: #EFECE4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .sim-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .screen-verdict {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      margin-top: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .screen-verdict.ok { background: var(--green-soft); border-color: #9EE0C0; color: #0B5E3B; }
+    .screen-verdict.no { background: var(--accent-soft); border-color: #F6BEB6; color: #9F2A1C; }
+    .screen-verdict.warn { background: var(--amber-soft); border-color: #F3D5A5; color: #8A4B0E; }
+
+    /* Diagnostic Tool */
+    .symptom-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .symptom-btn {
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.45;
+    }
+    .symptom-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .symptom-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .diag-result {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      margin-top: 12px;
+    }
+    .diag-result.ok { background: var(--green-soft); border-color: #9EE0C0; }
+    .diag-result.warn { background: var(--amber-soft); border-color: #F3D5A5; }
+    .diag-result.blue { background: var(--blue-soft); border-color: #BFD5FF; }
+    .diag-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+    .diag-result.ok .diag-badge { background: var(--green); }
+    .diag-result.warn .diag-badge { background: var(--amber); }
+    .diag-result.blue .diag-badge { background: var(--blue); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: #FFFFFF;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #EFEAE0;
+      vertical-align: top;
+    }
+    th {
+      background: #FAF6EC;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .check-item:hover { border-color: var(--green); }
+    .check-item.checked {
+      background: var(--green-soft);
+      border-color: #9EE0C0;
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 900;
+      font-size: 13px;
+      color: #FFFFFF;
+      background: #FFFFFF;
+    }
+    .check-item.checked .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .source-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .source-list li { margin-bottom: 6px; }
+    .source-list a { color: var(--blue); text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 20px 18px; }
+      .veloki-say { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HERO -->
+    <header class="card">
+      <div class="badge-row">
+        <span class="badge veloki">🦖 TECHTAEK 생활 원리 #11</span>
+        <span class="badge ice">🧤 겨울철 터치 편</span>
+        <span class="badge teal">📱 정전식 터치스크린</span>
+      </div>
+      <h1>겨울에 장갑 끼면 폰 터치 안 되는데, 코끝·소시지로는 왜 될까?</h1>
+      <p class="subtitle">스마트폰 화면은 "누르는 힘"을 재는 저울이 아닙니다. 유리 아래 깔린 투명 전기장(정전용량)에 미세한 전기가 통하는 물체가 닿았는지만 봅니다.</p>
+
+      <div class="tldr">
+        <div class="tldr-label">3초 요약</div>
+        <p><strong>1) 털장갑이 안 되는 이유:</strong> 털·면·가죽은 전기를 막는 절연체라 화면의 전기장이 전혀 흔들리지 않습니다.<br />
+        <strong>2) 코끝·소시지가 되는 이유:</strong> 수분과 염분(전해질)이 있어 전기가 통합니다. 터치 컨트롤러 눈에는 손가락이나 소시지나 똑같이 보입니다.<br />
+        <strong>3) 오늘 바꿀 3가지:</strong> 갤럭시 '터치 민감도' 켜기, 손가락 끝에 은사(전도성 실)가 짜인 장갑 쓰기, 겨울 건조한 손 보습하기.</p>
+      </div>
+
+      <figure class="scene-figure">
+        <img src="./assets/261202-veloki-glove-touch-01-nose.jpg" alt="눈 오는 겨울 거리에서 털장갑을 낀 채 스마트폰이 안 눌리자 고개를 숙여 코끝으로 화면을 찍는 A 벨로키" />
+        <figcaption>영하의 길 위에서 장갑 벗기는 싫고 전화는 받아야 할 때, 누구나 한 번쯤 해 본 코끝 터치.</figcaption>
+      </figure>
+    </header>
+
+    <!-- STEP 1: INTERACTIVE CAPACITIVE LAB -->
+    <section class="card">
+      <span class="step-tag">STEP 1 · 직접 눌러보는 정전식 실험실</span>
+      <h2>화면에 무엇을 대면 터치가 먹힐까?</h2>
+      <p>현대 스마트폰은 <strong>투영 정전용량(PCAP · Mutual Capacitance)</strong> 방식을 씁니다. 강화유리 아래에 눈에 보이지 않는 투명 전극(ITO, 산화인듐주석)이 바둑판처럼 깔려 있고, 교차점마다 약한 전기장이 형성되어 있습니다.</p>
+      <p>전기가 통하는 물체가 유리에 닿으면 그 지점의 전기장 일부가 물체 쪽으로 흡수되면서 <strong>정전용량이 뚝 떨어집니다.</strong> 칩이 이 변화를 감지해 X·Y 좌표를 찍는 원리입니다. 아래 물체들을 눌러 화면 반응을 직접 테스트해 보세요.</p>
+
+      <div class="toy-box">
+        <div class="toy-head">
+          <p class="toy-title">⚡ 물체별 터치스크린 반응 시뮬레이터</p>
+        </div>
+
+        <div class="btn-group" id="objBtns">
+          <button class="pill-btn active" data-obj="finger">🖐️ 맨손가락</button>
+          <button class="pill-btn" data-obj="glove">🧤 털장갑</button>
+          <button class="pill-btn" data-obj="nose">👃 코끝</button>
+          <button class="pill-btn" data-obj="sausage">🌭 소시지</button>
+          <button class="pill-btn" data-obj="smartglove">🧵 은사 터치장갑</button>
+          <button class="pill-btn" data-obj="water">💧 빗방울·물기</button>
+          <button class="pill-btn" data-obj="wood">🪵 나무젓가락</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-panel">
+            <h4>물체 전기적 성질</h4>
+            <div class="big-num" id="simType">도체 (수분·염분)</div>
+            <div class="sim-sub" id="descType">인체는 수분과 전해질이 풍부해 전하를 잘 흡수합니다.</div>
+          </div>
+          <div class="sim-panel">
+            <h4>전기장 변화량 (ΔC)</h4>
+            <div class="big-num" id="simDelta">88% (강함)</div>
+            <div class="meter-track"><div class="meter-fill" id="barDelta" style="width:88%; background:#169C63;"></div></div>
+            <div class="sim-sub" id="descDelta">교차점 정전용량이 뚜렷하게 떨어져 좌표를 정확히 잡습니다.</div>
+          </div>
+        </div>
+
+        <div class="screen-verdict ok" id="screenVerdict">
+          <span>✅ 터치 인식 성공 — X·Y 좌표 정확히 입력됨</span>
+          <span id="verdictTag">정상 입력</span>
+        </div>
+      </div>
+
+      <figure class="scene-figure">
+        <img src="./assets/261202-veloki-glove-touch-02-pcap.jpg" alt="털장갑 절연체는 전기장 변화가 없어 인식되지 않고, 맨손가락 도체는 전기장 선이 휘어지며 터치가 인식되는 단면도를 가리키는 A 벨로키" />
+        <figcaption>핵심은 '얼마나 세게 눌렀는가'가 아니라 '유리 아래 전기장을 얼마나 흔들었는가'다.</figcaption>
+      </figure>
+
+      <div class="veloki-say">
+        <img class="veloki-avatar" src="./assets/261028-veloki-a-reference-crop.png" alt="A 벨로키" />
+        <div>
+          <strong>벨로키의 한마디</strong>
+          <p>옛날 은행 ATM이나 주차장 키오스크는 '압력판(감압식)'이라 장갑이나 볼펜 끝으로 꾹 눌러도 됐지만, 스마트폰은 '전기 감지 레이더(정전식)'예요. 아무리 세게 두드려도 전기가 안 통하면 유령 취급합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: SAUSAGE & RESISTIVE VS CAPACITIVE -->
+    <section class="card">
+      <span class="step-tag accent">STEP 2 · 소시지·물방울의 반전</span>
+      <h2>터치 칩 눈에는 손가락이나 소시지나 똑같다</h2>
+      <p>편의점 소시지로 스마트폰을 조작하는 영상은 연출이 아니라 물리학적으로 완전히 진짜입니다. 소시지는 고기 속 수분과 소금(나트륨 이온)이 풍부해 사람 손가락과 비슷한 수준의 전도성을 띱니다. 스마트폰 터치 컨트롤러는 "이게 사람 손인지 소시지인지"를 구별하지 않고, 그저 <strong>전기장을 흡수하는 적당한 크기의 도체가 닿았다</strong>는 신호만 읽습니다.</p>
+      <p>비슷한 이유로 비나 눈이 화면에 뚝 떨어지면 화면이 혼자 미친 듯이 눌리는 <strong>고스트 터치</strong>가 벌어집니다. 물방울 역시 전기를 흐르게 만들어 여러 격자 교차점의 정전용량을 동시에 흔들어 버리기 때문입니다.</p>
+
+      <figure class="scene-figure">
+        <img src="./assets/261202-veloki-glove-touch-03-sausage.jpg" alt="털장갑을 낀 채 소시지로 스마트폰 화면을 터치하자 화면이 켜져 멍하니 바라보는 A 벨로키" />
+        <figcaption>수분과 염분만 있으면 다 손가락으로 인정해 주는 정전식 화면의 쿨한 기준.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>감압식 (옛날 내비·ATM)</th>
+              <th>정전식 (현대 스마트폰)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>인식 원리</strong></td>
+              <td>두 겹의 필름을 물리적 힘으로 눌러 접촉</td>
+              <td>ITO 투명 전극 격자의 전기장(정전용량) 변화 감지</td>
+            </tr>
+            <tr>
+              <td><strong>장갑·손톱·펜</strong></td>
+              <td>전부 가능 (힘만 주면 됨)</td>
+              <td>일반 장갑·손톱·플라스틱 불가 (도체만 가능)</td>
+            </tr>
+            <tr>
+              <td><strong>멀티터치 (확대/축소)</strong></td>
+              <td>어렵거나 단일 터치 중심</td>
+              <td>손가락 여러 개 동시 인식 가능</td>
+            </tr>
+            <tr>
+              <td><strong>내구성·선명도</strong></td>
+              <td>표면이 물렁해 긁힘·흐림 쉬움</td>
+              <td>단단한 강화유리 사용 가능, 화면 선명</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 3: WINTER DIAGNOSTIC -->
+    <section class="card">
+      <span class="step-tag blue">STEP 3 · 겨울철 터치 불량 3초 진단기</span>
+      <h2>내 폰 터치가 겨울에 안 먹히는 상황은?</h2>
+      <p>상황에 따라 설정 한 번으로 끝나는 문제도 있고, 장갑이나 손 상태가 원인인 경우도 있습니다. 아래에서 내 상황을 눌러 보세요.</p>
+
+      <div class="toy-box">
+        <div class="symptom-list" id="symptomList">
+          <button class="symptom-btn selected" data-diag="thinGlove">🧤 얇은 장갑·터치 장갑인데 자꾸 안 눌림</button>
+          <button class="symptom-btn" data-diag="dryHand">🌵 장갑 안 꼈는데 겨울 맨손 터치가 자꾸 씹힘</button>
+          <button class="symptom-btn" data-diag="glass">🛡️ 두꺼운 강화유리 붙인 뒤 터치가 둔해짐</button>
+          <button class="symptom-btn" data-diag="rain">🌧️ 눈·비 맞으니 화면이 혼자 제멋대로 눌림</button>
+          <button class="symptom-btn" data-diag="thickGlove">🏂 두꺼운 패딩·스키 장갑에서 전화만 받고 싶음</button>
+        </div>
+
+        <div class="diag-result ok" id="diagBox">
+          <span class="diag-badge" id="diagBadge">설정 10초 해결</span>
+          <h3 id="diagTitle" style="margin-top:4px;">갤럭시라면 '터치 민감도'를 켜면 체감이 확 달라집니다</h3>
+          <p id="diagDesc">얇은 장갑이나 전도성 실이 낡은 터치 장갑은 전기장 변화 신호가 약하게 들어옵니다. 갤럭시는 [설정 → 디스플레이 → 터치 민감도]를 켜면 미세한 정전용량 변화까지 인식하도록 감도를 높여 줍니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: CHECKLIST & SOLUTION -->
+    <section class="card">
+      <span class="step-tag green">STEP 4 · 오늘 바로 해볼 3가지</span>
+      <h2>이제 길에서 코끝으로 찍지 않는 겨울 세팅</h2>
+      <p>비싼 전용 스타일러스 없이도, 오늘 바로 챙길 수 있는 3가지로 겨울 터치 스트레스를 줄일 수 있습니다.</p>
+
+      <div class="checklist" id="checklist">
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box">✓</span>
+          <div>
+            <strong>1. 갤럭시 '터치 민감도' 켜기 (강화유리·얇은 장갑용)</strong><br />
+            <span style="font-size:14px; color:var(--muted);"><code>설정 → 디스플레이 → 터치 민감도</code>를 켜 두면 강화유리나 얇은 장갑 너머의 약한 신호도 훨씬 잘 잡아 줍니다.</span>
+          </div>
+        </div>
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box">✓</span>
+          <div>
+            <strong>2. 장갑 살 때 손가락 끝 '은사·전도성 실' 확인하기</strong><br />
+            <span style="font-size:14px; color:var(--muted);">터치 장갑은 엄지·검지 끝에 은·구리·탄소 같은 전도성 섬유가 섞여 있어 피부의 전기를 유리로 전달합니다. 세탁을 자주 하면 전도성이 떨어지니 중성세제 손세탁이 오래 갑니다.</span>
+          </div>
+        </div>
+        <div class="check-item" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="check-box">✓</span>
+          <div>
+            <strong>3. 맨손 터치가 자꾸 씹히면 핸드크림으로 보습하기</strong><br />
+            <span style="font-size:14px; color:var(--muted);">겨울에 손끝이 바싹 마르면 각질층이 절연체처럼 작용해 정전용량 변화가 줄어듭니다. 핸드크림을 살짝 바르거나 입김을 불어 수분만 보충해도 터치가 바로 살아납니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="scene-figure">
+        <img src="./assets/261202-veloki-glove-touch-04-solution.jpg" alt="손가락 끝에 은색 전도성 실이 짜인 터치 장갑을 끼고 스마트폰을 편하게 누르는 A 벨로키와 3가지 체크리스트" />
+        <figcaption>전도성 실 몇 가닥과 터치 민감도 설정 하나면 올겨울 코끝 터치에서 해방된다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SOURCES -->
+    <footer class="card">
+      <span class="step-tag amber">출처 및 함께 보기</span>
+      <h2>근거 자료</h2>
+      <ul class="source-list">
+        <li><a href="https://www.ti.com/lit/an/slaa842/slaa842.pdf" target="_blank" rel="noopener">Texas Instruments — Capacitive Touch Sensing Fundamentals</a> (상호 정전용량 Mutual Capacitance 및 ITO 격자 전기장 변화 원리)</li>
+        <li><a href="https://www.samsung.com/us/support/troubleshooting/TSG01001476/" target="_blank" rel="noopener">Samsung Support — Touch screen issues &amp; Touch sensitivity</a> (화면 보호필름·장갑 사용 시 디스플레이 → 터치 민감도 설정 안내)</li>
+      </ul>
+      <p style="margin-top:14px; font-size:14px; color:var(--muted);">
+        함께 보면 좋은 테크텍 겨울 생활 원리:
+        <a href="https://techtaek.com/cold-weather-phone-battery-shutdown-lithium-plating/" target="_blank" rel="noopener" style="color:var(--blue);">#10 추운 날 폰 배터리 30% 급사 이유</a> ·
+        <a href="https://techtaek77.github.io/cold-battery-guide/" target="_blank" rel="noopener" style="color:var(--blue);">#10 배터리 체험판</a>
+      </p>
+    </footer>
+
+    <div class="footer-note">TECHTAEK 생활 원리 #11 · A 벨로키 체험판 · 2026-12-02</div>
+  </div>
+
+  <script>
+    // 1. Capacitive Touch Lab
+    const objData = {
+      finger: {
+        type: "도체 (수분·염분)",
+        typeDesc: "인체는 수분과 전해질이 풍부해 화면의 전기장을 자연스럽게 흡수합니다.",
+        delta: "88% (강함)", pct: 88, color: "#169C63",
+        deltaDesc: "교차점 정전용량이 뚜렷하게 떨어져 좌표를 정확히 잡습니다.",
+        cls: "ok", verdict: "✅ 터치 인식 성공 — X·Y 좌표 정확히 입력됨", tag: "정상 입력"
+      },
+      glove: {
+        type: "절연체 (부도체)",
+        typeDesc: "털·면·가죽은 전기를 통과시키지 않고 손가락과 유리 사이 거리까지 벌립니다.",
+        delta: "4% (거의 없음)", pct: 6, color: "#E85D4A",
+        deltaDesc: "전기장이 그대로 유지돼 칩은 아무것도 안 닿았다고 판단합니다.",
+        cls: "no", verdict: "❌ 무반응 — 아무리 세게 눌러도 인식 안 됨", tag: "신호 미달"
+      },
+      nose: {
+        type: "도체 (피부 수분)",
+        typeDesc: "손가락과 똑같은 사람 피부! 수분과 염분이 있어 전기가 잘 통합니다.",
+        delta: "82% (강함)", pct: 82, color: "#169C63",
+        deltaDesc: "면적이 다소 넓지만 정전용량 변화가 확실해 바로 눌립니다.",
+        cls: "ok", verdict: "✅ 터치 인식 성공 — 대신 지나가던 사람과 눈 마주침 (+민망함)", tag: "비상 수단"
+      },
+      sausage: {
+        type: "도체 (수분+나트륨)",
+        typeDesc: "육즙(물)과 소금(전해질)이 듬뿍 들어 있어 사람 손가락과 전기 특성이 유사합니다.",
+        delta: "76% (충분함)", pct: 76, color: "#169C63",
+        deltaDesc: "터치 컨트롤러는 손가락인지 소시지인지 구별하지 못하고 정상 입력으로 처리합니다.",
+        cls: "ok", verdict: "✅ 터치 인식 성공 — 화면에 기름기만 남음", tag: "물리학 승리"
+      },
+      smartglove: {
+        type: "전도성 섬유 (은사·구리)",
+        typeDesc: "손가락 끝에 짜인 미세 금속 실이 피부의 전도성을 유리 표면까지 연결합니다.",
+        delta: "68% (양호)", pct: 68, color: "#2F6FED",
+        deltaDesc: "맨손보다 신호는 살짝 약하지만 터치 임계값을 충분히 넘깁니다.",
+        cls: "ok", verdict: "✅ 터치 인식 성공 — 손 시리지 않게 정상 조작", tag: "겨울 정석"
+      },
+      water: {
+        type: "도체 (액체 번짐)",
+        typeDesc: "물방울도 전기를 통하게 하지만, 한 점이 아니라 여러 격자를 동시에 연결해 버립니다.",
+        delta: "불규칙 난반사", pct: 55, color: "#D9822B",
+        deltaDesc: "물기가 번진 곳마다 정전용량이 동시에 흔들려 오작동이 발생합니다.",
+        cls: "warn", verdict: "⚠️ 고스트 터치 발생 — 화면이 혼자 눌리거나 스크롤이 튐", tag: "오작동 주의"
+      },
+      wood: {
+        type: "절연체 (건조 목재)",
+        typeDesc: "마른 나무·플라스틱·손톱은 전기를 통과시키지 않습니다.",
+        delta: "2% (변화 없음)", pct: 4, color: "#E85D4A",
+        deltaDesc: "옛날 감압식 ATM에서는 눌리지만 스마트폰 정전식에서는 반응이 없습니다.",
+        cls: "no", verdict: "❌ 무반응 — 감압식 키오스크에서만 작동", tag: "신호 미달"
+      }
+    };
+
+    const simType = document.getElementById("simType");
+    const descType = document.getElementById("descType");
+    const simDelta = document.getElementById("simDelta");
+    const barDelta = document.getElementById("barDelta");
+    const descDelta = document.getElementById("descDelta");
+    const screenVerdict = document.getElementById("screenVerdict");
+
+    document.querySelectorAll("#objBtns .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#objBtns .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const d = objData[btn.dataset.obj];
+        simType.textContent = d.type;
+        descType.textContent = d.typeDesc;
+        simDelta.textContent = d.delta;
+        barDelta.style.width = d.pct + "%";
+        barDelta.style.background = d.color;
+        descDelta.textContent = d.deltaDesc;
+        screenVerdict.className = "screen-verdict " + d.cls;
+        screenVerdict.innerHTML = `<span>${d.verdict}</span><span>${d.tag}</span>`;
+      });
+    });
+
+    // 2. Winter Diagnostic
+    const diagData = {
+      thinGlove: {
+        cls: "ok", badge: "설정 10초 해결",
+        title: "갤럭시라면 '터치 민감도'를 켜면 체감이 확 달라집니다",
+        desc: "얇은 장갑이나 전도성 실이 낡은 터치 장갑은 전기장 변화 신호가 약하게 들어옵니다. 갤럭시는 [설정 → 디스플레이 → 터치 민감도]를 켜면 미세한 정전용량 변화까지 인식하도록 감도를 높여 줍니다."
+      },
+      dryHand: {
+        cls: "blue", badge: "피부 저항 문제",
+        title: "겨울철 바싹 마른 각질은 절연체처럼 작동합니다",
+        desc: "장갑을 벗었는데도 터치가 자꾸 씹힌다면 폰 고장이 아니라 손끝 수분 부족일 가능성이 큽니다. 핸드크림을 살짝 바르거나 손끝에 입김을 한 번 불어 수분을 채우면 정전용량 변화가 커져 바로 잘 눌립니다."
+      },
+      glass: {
+        cls: "warn", badge: "거리 증가 원인",
+        title: "유리가 두꺼워질수록 전기장 변화 신호가 약해집니다",
+        desc: "정전식 센서는 유리 너머 전기장의 변화를 읽으므로, 두꺼운 저가 강화유리나 테두리만 접착된(공기층 있는) 유리는 감도를 크게 떨어뜨립니다. 터치 민감도를 켜거나 밀착력이 좋은 얇은 필름으로 바꾸면 해결됩니다."
+      },
+      rain: {
+        cls: "warn", badge: "물기 전도 간섭",
+        title: "물방울이 여러 센서를 동시에 이어 고스트 터치를 만듭니다",
+        desc: "비나 눈이 녹아 화면에 맺히면 물방울이 전기장을 여기저기 흔들어 앱이 혼자 열리거나 오타가 납니다. 옷소매나 휴지로 물기를 한 번 닦아 주면 즉시 정상으로 돌아옵니다."
+      },
+      thickGlove: {
+        cls: "blue", badge: "물리·음성 우회",
+        title: "두꺼운 패딩·스키 장갑은 전도성 장갑이나 음성/버튼이 답입니다",
+        desc: "두꺼운 방한 장갑은 터치 민감도를 켜도 전기장이 닿지 않습니다. 급한 전화 받기는 이어폰 버튼이나 음성 비서(Siri·빅스비)를 쓰고, 야외 조작이 잦다면 전도성 실이 들어간 겨울 터치 장갑을 챙기는 게 편합니다."
+      }
+    };
+
+    const diagBox = document.getElementById("diagBox");
+    const diagBadge = document.getElementById("diagBadge");
+    const diagTitle = document.getElementById("diagTitle");
+    const diagDesc = document.getElementById("diagDesc");
+
+    document.querySelectorAll(".symptom-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".symptom-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        const d = diagData[btn.dataset.diag];
+        diagBox.className = "diag-result " + d.cls;
+        diagBadge.textContent = d.badge;
+        diagTitle.textContent = d.title;
+        diagDesc.textContent = d.desc;
+      });
+    });
+
+    // 3. Interactive Checklist
+    document.querySelectorAll(".check-item").forEach(item => {
+      const toggle = () => {
+        const checked = item.classList.toggle("checked");
+        item.setAttribute("aria-checked", String(checked));
+      };
+      item.addEventListener("click", toggle);
+      item.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
